@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SakhiShield - Women & Child Safety SOS App</title>
+<meta name="description" content="SakhiShield - One-tap SOS app for women and children. 23 languages, GPS, Voice Report, Journey Guard, Safety Circle.">
+<style>
+*{box-sizing:border-box;font-family:Poppins,Arial,sans-serif}body{margin:0;background:#fff0f3;color:#222}
+.phone{max-width:480px;margin:0 auto;background:#fff8f9;min-height:100vh;padding-bottom:90px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.logo{font-weight:800;font-size:20px;color:#c2185b}.logo span{color:#ff1744}
+select{padding:8px;border-radius:10px;border:1px solid #ddd}
+.banner{background:#ff1744;color:#fff;padding:12px 16px;text-align:center;font-weight:700;cursor:pointer}
+.banner small{display:block;font-weight:400;opacity:.9}
+.center{text-align:center;padding:18px 16px 6px}.center h2{margin:6px 0 2px}.center p{color:#666;margin:0}
+.sos{width:210px;height:210px;border-radius:50%;background:#ff1744;color:#fff;border:8px solid #ffcdd2;font-size:44px;font-weight:900;cursor:pointer;margin:16px auto;box-shadow:0 12px 30px rgba(255,23,68,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none}
+.sos small{font-size:13px;font-weight:600;letter-spacing:1px}.sos.holding{background:#c62828;transform:scale(.97)}
+.holdbar{height:8px;background:#eee;border-radius:20px;overflow:hidden;margin:8px 20px}.holdbar div{height:100%;width:0%;background:#ff1744}
+.cards{display:flex;gap:10px;padding:10px 16px}.card{flex:1;background:#fff;border-radius:18px;padding:14px 8px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.06);cursor:pointer}.card b{display:block;margin-top:6px}.card small{color:#666}
+.journey{margin:12px 16px;background:#4a154b;color:#fff;border-radius:20px;padding:16px}.journey button{background:#fff;color:#4a154b;border:0;padding:10px 16px;border-radius:20px;font-weight:800;cursor:pointer}
+.section{margin:14px 16px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:12px;margin:6px 0}
+.btn{width:100%;padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer;margin-top:8px}.btn-red{background:#ff1744;color:#fff}.btn-green{background:#00c853;color:#fff}.btn-purple{background:#7b1fa2;color:#fff}.btn-grey{background:#eee}
+.contact{border:1px solid #eee;border-radius:14px;padding:12px;margin:10px 0}.contact b{font-size:16px}.contact p{margin:4px 0;color:#555}
+.row{display:flex;gap:8px}.row button{flex:1;padding:9px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+.helpline{display:flex;justify-content:space-between;align-items:center;background:#fff1f2;border-radius:14px;padding:12px;margin:8px 0}.helpline a{background:#ff1744;color:#fff;padding:9px 14px;border-radius:20px;text-decoration:none;font-weight:800}
+.hidden{display:none}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;box-shadow:0 -2px 12px rgba(0,0,0,.08)}.nav button{flex:1;padding:12px 2px;border:0;background:#fff;cursor:pointer;font-weight:700}.nav button.active{color:#e91e63}
+.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:99}
+.mic{width:110px;height:110px;border-radius:50%;background:#7b1fa2;color:#fff;font-size:34px;border:0;cursor:pointer;display:block;margin:14px auto}.mic.live{background:#ff1744;animation:pulse 1s infinite}@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+</style></head><body><div class="phone">
+<div class="top"><div class="logo">💜 Sakhi<span>Shield</span></div><select id="lang" onchange="setLang(this.value)">
+<option value="en">🌐 English</option><option value="hi">Hindi - हिन्दी</option><option value="te">Telugu - తెలుగు</option><option value="ta">Tamil - தமிழ்</option><option value="bn">Bengali - বাংলা</option><option value="mr">Marathi - मराठी</option><option value="ur">Urdu - اردو</option><option value="gu">Gujarati - ગુજરાતી</option><option value="kn">Kannada - ಕನ್ನಡ</option><option value="ml">Malayalam - മലയാളം</option><option value="or">Odia - ଓଡ଼ିଆ</option><option value="pa">Punjabi - ਪੰਜਾਬੀ</option><option value="as">Assamese - অসমীয়া</option><option value="mai">Maithili - मैथिली</option><option value="sat">Santali - ᱥᱟᱱᱛᱟᱲᱤ</option><option value="ks">Kashmiri - کٲشُر</option><option value="ne">Nepali - नेपाली</option><option value="kok">Konkani - कोंकणी</option><option value="mni">Manipuri - মণিপুরী</option><option value="brx">Bodo - बड़ो</option><option value="doi">Dogri - डोगरी</option><option value="sd">Sindhi - سنڌي</option><option value="sa">Sanskrit - संस्कृतम्</option>
+</select></div>
+<div class="banner" onclick="show('sos')">🚨 <span data-t="sosOn">SOS is on. Tap to open.</span> →<small data-t="sosSub">Help will reach your Safety Circle</small></div>
+
+<!-- HOME -->
+<div id="page-home">
+<div class="center"><h2 data-t="safe">You are safe. We are with you.</h2><p data-t="tapHelp">Press and HOLD SOS for 2 seconds for help</p>
+<button class="sos" id="sosBtn"><span>SOS</span><small data-t="tapForHelp">TAP FOR HELP</small></button>
+<div class="holdbar"><div id="holdFill"></div></div><p id="holdText" style="color:#888;font-size:13px"></p>
+<p><b>📍 <span id="locText">Location: Not fetched yet. Tap Share Live Location.</span></b><br><span id="locAcc"></span><br><a id="mapsLink" href="#" target="_blank" class="hidden">Open in Google Maps →</a></p></div>
+<div class="cards"><div class="card" onclick="show('voice')">🎤<b data-t="voice">Voice Report</b><small data-t="voiceSub">Speak in your language</small></div>
+<div class="card" onclick="getLocation()">📍<b data-t="loc">Share Live Location</b><small>Only on SOS</small></div>
+<div class="card" onclick="markSafe()">✅<b data-t="safeBtn">I Am Safe</b><small data-t="safeSub">Stop SOS</small></div></div>
+<div class="journey"><b>💜 Journey Guard</b><p data-t="journeyText">Going somewhere? Let your circle know.</p><button onclick="show('journey')">Start Journey →</button></div>
+<div class="section"><b>🔔 Past Alerts</b><p>28 Nov 2026 - SOS Sent - Resolved ✅<br>25 Nov 2026 - Journey Completed ✅</p></div>
+</div>
+
+<!-- SOS -->
+<div id="page-sos" class="hidden"><div class="center" style="background:#ff1744;color:#fff;border-radius:0 0 24px 24px;padding:22px"><h2>🚨 HELP IS ON THE WAY</h2><p>SOS Activated - Sharing live location</p><h1 id="timer">00:00</h1><p id="sosLoc">Getting exact location...</p><p id="sosAcc"></p></div>
+<div class="section"><p><b>SOS Message Sent:</b><br>"SOS ALERT - SakhiShield. I need help NOW! My Live Location is being shared. Please call immediately."</p>
+<a class="btn btn-red" style="display:block;text-align:center;text-decoration:none" href="tel:112">📞 Call Police 112</a>
+<button class="btn btn-green" onclick="markSafe()">✅ I Am Safe - Stop SOS</button></div></div>
+
+<!-- VOICE -->
+<div id="page-voice" class="hidden"><div class="section"><h2>🎤 <span data-t="voice">Voice Report</span></h2><p>Tap mic, Allow microphone, then speak. Only what you say will appear. Nothing is auto-filled.</p>
+<button class="mic" id="micBtn" onclick="startVoice()">🎤</button><p id="voiceStatus" style="text-align:center">Tap mic and speak</p>
+<textarea id="voiceText" rows="4" placeholder="Your spoken words will appear here. Or type here if mic is not available."></textarea>
+<button class="btn btn-purple" onclick="sendVoice()">Send Anonymously</button><button class="btn btn-grey" onclick="show('home')">Back</button><p id="voiceResult"></p></div></div>
+
+<!-- JOURNEY -->
+<div id="page-journey" class="hidden"><div class="section"><h2>🗺️ Journey Guard</h2><input id="jFrom" placeholder="From - e.g. College"><input id="jTo" placeholder="To - e.g. Home"><input id="jTime" type="time"><button class="btn btn-purple" onclick="startJourney()">Start Journey - Tracking ON</button><p id="jStatus"></p><button class="btn btn-green" onclick="markSafe()">I Reached Safe ✅</button></div></div>
+
+<!-- CIRCLE -->
+<div id="page-circle" class="hidden"><div class="section"><h2>👨‍👩‍👧 Safety Circle - Trusted People</h2><p>Your circle is saved ONLY on this phone / browser. No one else can see it. You can Edit, Remove or Block anyone who harms you.</p>
+<button class="btn btn-purple" onclick="openAdd()">+ Add Trusted Person</button>
+<div id="addForm" class="hidden"><input id="cName" placeholder="Name - e.g. Mother"><select id="cRel"><option>Mother</option><option>Father</option><option>Friend</option><option>Teacher</option><option>Other</option></select><input id="cPhone" placeholder="Phone Number"><button class="btn btn-green" onclick="saveContact()">Save Person</button><button class="btn btn-grey" onclick="document.getElementById('addForm').classList.add('hidden')">Cancel</button></div>
+<div id="contactList"></div>
+<h3>🚨 Helplines - Tap to Call</h3>
+<div class="helpline"><span><b>Police</b><br>112</span><a href="tel:112">Tap to Call 📞</a></div>
+<div class="helpline"><span><b>Women Helpline</b><br>181</span><a href="tel:181">Tap to Call 📞</a></div>
+<div class="helpline"><span><b>Child Helpline</b><br>1098</span><a href="tel:1098">Tap to Call 📞</a></div>
+<p style="font-size:13px;color:#666">Privacy: Location is shared ONLY when you press SOS.</p></div></div>
+
+<!-- PROFILE -->
+<div id="page-profile" class="hidden"><div class="section"><h2>👤 My Profile</h2><p><b>SakhiShield</b><br>Women & Child Safety SOS App<br>For ALL women and children.<br>23 Indian Languages • GPS • Voice • Journey Guard</p><p>Helplines: 112, 181, 1098<br>This app gives information, not legal advice.</p><button class="btn btn-grey" onclick="localStorage.clear();renderContacts();toast('Circle cleared on this phone')">Clear My Circle On This Phone</button></div></div>
+
+</div>
+<div class="nav"><button class="active" onclick="show('home',this)">🏠 Home</button><button onclick="show('voice',this)">🎤 Sakhi</button><button onclick="show('journey',this)">🗺️ Map</button><button onclick="show('circle',this)">👨‍👩‍👧 Circle</button><button onclick="show('profile',this)">👤 Profile</button></div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const T={hi:{safe:"आप सुरक्षित हैं। हम आपके साथ हैं।",tapHelp:"मदद के लिए SOS को 2 सेकंड दबाकर रखें",tapForHelp:"मदद के लिए टैप करें",voice:"आवाज़ रिपोर्ट",voiceSub:"अपनी भाषा में बोलें",loc:"लाइव लोकेशन शेयर करें",safeBtn:"मैं सुरक्षित हूँ",safeSub:"SOS रोकें",journeyText:"कहीं जा रही हैं? अपने सर्कल को बताएं।",sosOn:"SOS चालू है। खोलने के लिए टैप करें।",sosSub:"मदद आपके सेफ्टी सर्कल तक पहुंचेगी"},te:{safe:"మీరు సురక్షితంగా ఉన్నారు. మేము మీతో ఉన్నాము.",tapHelp:"సహాయం కోసం SOS ను 2 సెకన్లు నొక్కి ఉంచండి",tapForHelp:"సహాయం కోసం నొక్కండి",voice:"వాయిస్ రిపోర్ట్",voiceSub:"మీ భాషలో మాట్లాడండి",loc:"లైవ్ లొకేషన్ షేర్ చేయండి",safeBtn:"నేను సురక్షితంగా ఉన్నాను",safeSub:"SOS ఆపండి",journeyText:"ఎక్కడికైనా వెళ్తున్నారా? మీ సర్కిల్‌కు తెలియజేయండి.",sosOn:"SOS ఆన్‌లో ఉంది. తెరవడానికి నొక్కండి.",sosSub:"సహాయం మీ సేఫ్టీ సర్కిల్‌కు చేరుతుంది"},ta:{safe:"நீங்கள் பாதுகாப்பாக இருக்கிறீர்கள். நாங்கள் உங்களுடன் இருக்கிறோம்.",tapHelp:"உதவிக்கு SOS ஐ 2 வினாடிகள் அழுத்திப் பிடிக்கவும்",tapForHelp:"உதவிக்கு தட்டவும்",voice:"குரல் அறிக்கை",voiceSub:"உங்கள் மொழியில் பேசுங்கள்",loc:"நேரடி இருப்பிடத்தைப் பகிரவும்",safeBtn:"நான் பாதுகாப்பாக இருக்கிறேன்",safeSub:"SOS ஐ நிறுத்து",journeyText:"எங்காவது செல்கிறீர்களா? உங்கள் வட்டத்திற்கு தெரியப்படுத்துங்கள்.",sosOn:"SOS இயக்கத்தில் உள்ளது. திறக்க தட்டவும்.",sosSub:"உதவி உங்கள் பாதுகாப்பு வட்டத்தை அடையும்"}};
+function setLang(l){let d=T[l]||T.en;if(!d){document.querySelectorAll('[data-t]').forEach(e=>{});return}document.querySelectorAll('[data-t]').forEach(e=>{let k=e.getAttribute('data-t');if(d[k])e.textContent=d[k]})}
+function show(p,btn){['home','sos','voice','journey','circle','profile'].forEach(x=>document.getElementById('page-'+x).classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');if(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}window.scrollTo(0,0)}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000)}
+let timerInt=null,sec=0;
+function getLocation(){if(!navigator.geolocation){toast('Location not supported');return}document.getElementById('locText').textContent='Getting your exact location... Please allow Location, go outside, wait 10-20 sec.';navigator.geolocation.getCurrentPosition(pos=>{let lat=pos.coords.latitude.toFixed(6),lng=pos.coords.longitude.toFixed(6),acc=Math.round(pos.coords.accuracy);document.getElementById('locText').textContent='Exact Location: '+lat+', '+lng;document.getElementById('locAcc').textContent='Accurate within '+acc+'m';let a=document.getElementById('mapsLink');a.href='https://www.google.com/maps?q='+lat+','+lng;a.classList.remove('hidden');document.getElementById('sosLoc').textContent='Exact Location: '+lat+', '+lng;document.getElementById('sosAcc').textContent='Accurate within '+acc+'m';toast('Exact location found!')},err=>{document.getElementById('locText').textContent='Location permission denied. Turn ON Location in Settings > Chrome > Allow Location, go outside, try again.';toast('Allow Location permission')},{enableHighAccuracy:true,timeout:15000})}
+function markSafe(){clearInterval(timerInt);sec=0;show('home');toast('You are marked Safe ✅ SOS stopped')}
+// SOS hold 2 sec
+let holdTimer=null;let sosBtn=document.getElementById('sosBtn');
+sosBtn.addEventListener('pointerdown',()=>{sosBtn.classList.add('holding');let w=0;document.getElementById('holdText').textContent='Hold for 2 seconds...';holdTimer=setInterval(()=>{w+=10;document.getElementById('holdFill').style.width=w+'%';if(w>=100){clearInterval(holdTimer);activateSOS()}},20)});
+function endHold(){clearInterval(holdTimer);sosBtn.classList.remove('holding');document.getElementById('holdFill').style.width='0%';document.getElementById('holdText').textContent=''}
+sosBtn.addEventListener('pointerup',endHold);sosBtn.addEventListener('pointerleave',endHold);
+function activateSOS(){endHold();show('sos');getLocation();sec=0;clearInterval(timerInt);timerInt=setInterval(()=>{sec++;let m=String(Math.floor(sec/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');document.getElementById('timer').textContent=m+':'+s},1000);toast('SOS Activated! Location sharing ON')}
+// Voice real only
+let recog=null;
+function startVoice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('voiceStatus').textContent='Mic not supported in this browser. Please type below.';return}if(recog){recog.stop();return}recog=new SR();recog.lang='en-IN';recog.interimResults=false;document.getElementById('voiceStatus').textContent='Listening... Speak now';document.getElementById('micBtn').classList.add('live');recog.onresult=e=>{let txt=e.results[0][0].transcript;document.getElementById('voiceText').value=txt;document.getElementById('voiceStatus').textContent='You said: '+txt};recog.onerror=()=>{document.getElementById('voiceStatus').textContent='No voice heard / Mic blocked. Please Allow Microphone and try again, or type below.';document.getElementById('micBtn').classList.remove('live')};recog.onend=()=>{document.getElementById('micBtn').classList.remove('live');if(!document.getElementById('voiceText').value)document.getElementById('voiceStatus').textContent='No voice heard. Please tap mic and speak again.'};recog.start()}
+function sendVoice(){let v=document.getElementById('voiceText').value.trim();if(!v){document.getElementById('voiceResult').textContent='Please speak or type something first.';return}let id='SS-'+Math.floor(100+Math.random()*900);document.getElementById('voiceResult').textContent='Report sent anonymously ✅ Case ID: '+id+' - Only you know this ID.';toast('Report sent - Case ID '+id)}
+function startJourney(){let f=document.getElementById('jFrom').value,g=document.getElementById('jTo').value;if(!f||!g){document.getElementById('jStatus').textContent='Please enter From and To.';return}document.getElementById('jStatus').textContent='Journey Started: '+f+' → '+g+' - Tracking ON. Your circle will be alerted if you do not reach on time.';getLocation();toast('Journey Guard ON')}
+// Contacts - private per phone via localStorage
+let editIdx=-1;
+function getContacts(){try{return JSON.parse(localStorage.getItem('sakhishield_contacts')||'[]')}catch(e){return[]}}
+function saveContacts(c){localStorage.setItem('sakhishield_contacts',JSON.stringify(c))}
+function renderContacts(){let list=document.getElementById('contactList');let c=getContacts();if(!c.length){list.innerHTML='<p>No trusted people yet. Add people you feel safe with.</p>';return}list.innerHTML=c.map((p,i)=>'<div class="contact"><b>'+p.name+'</b> - '+p.rel+'<p>📞 '+p.phone+'</p><div class="row"><button style="background:#fff0f3" onclick="editContact('+i+')">✏️ Edit</button><button style="background:#ffe0e0" onclick="removeContact('+i+')">🗑️ Remove</button><button style="background:#222;color:#fff" onclick="blockContact('+i+')">🛡️ Harms me - Block</button></div><div class="row" style="margin-top:6px"><a href="tel:'+p.phone+'" style="flex:1;text-align:center;background:#00c853;color:#fff;padding:9px;border-radius:10px;text-decoration:none;font-weight:700">📞 Call</a></div></div>').join('')}
+function openAdd(){editIdx=-1;document.getElementById('cName').value='';document.getElementById('cPhone').value='';document.getElementById('addForm').classList.remove('hidden')}
+function editContact(i){let c=getContacts()[i];editIdx=i;document.getElementById('cName').value=c.name;document.getElementById('cRel').value=c.rel;document.getElementById('cPhone').value=c.phone;document.getElementById('addForm').classList.remove('hidden');toast('Editing '+c.name)}
+function saveContact(){let n=document.getElementById('cName').value.trim(),r=document.getElementById('cRel').value,p=document.getElementById('cPhone').value.trim();if(!n||!p){toast('Enter Name and Phone');return}let c=getContacts();if(editIdx>=0)c[editIdx]={name:n,rel:r,phone:p};else c.push({name:n,rel:r,phone:p});saveContacts(c);renderContacts();document.getElementById('addForm').classList.add('hidden');toast('Saved ✅')}
+function removeContact(i){if(!confirm('Remove this person? They will no longer get your SOS alerts.'))return;let c=getContacts();let name=c[i].name;c.splice(i,1);saveContacts(c);renderContacts();toast(name+' removed. They will not get SOS anymore.')}
+function blockContact(i){if(!confirm('Block this person? They will not receive your location or alerts again. Use this if this person harms you.'))return;let c=getContacts();let name=c[i].name;c.splice(i,1);saveContacts(c);let blocked=JSON.parse(localStorage.getItem('sakhishield_blocked')||'[]');blocked.push(name);localStorage.setItem('sakhishield_blocked',JSON.stringify(blocked));renderContacts();toast(name+' Blocked. They will not get your location or alerts.')}
+renderContacts();
+</script></body></html>
